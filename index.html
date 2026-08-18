@@ -853,6 +853,37 @@ input[type=range]::-webkit-slider-thumb{
 .ff-grad-5{background:linear-gradient(145deg,#040a00,#0e1800)}
 .ff-icon{color:rgba(255,107,26,.55)}
 .ff-icon svg{width:56px;height:56px;stroke-width:.8}
+.ff-zoom{position:absolute;bottom:14px;right:14px;width:40px;height:40px;border-radius:50%;
+  background:rgba(8,8,8,.55);backdrop-filter:blur(10px);border:1px solid var(--gb);
+  display:flex;align-items:center;justify-content:center;color:var(--tp);cursor:pointer;z-index:2;
+  opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s,color .25s,border-color .25s}
+.flip-card:hover .ff-zoom{opacity:1;transform:translateY(0)}
+.ff-zoom:hover{color:var(--or);border-color:rgba(255,107,26,.55)}
+.ff-zoom svg{width:18px;height:18px;stroke-width:2}
+.lbx{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;
+  background:rgba(3,3,3,.78);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  opacity:0;pointer-events:none;transition:opacity .35s ease}
+.lbx.open{opacity:1;pointer-events:auto}
+[data-theme="light"] .lbx{background:rgba(244,239,232,.88)}
+.lbx-inner{position:relative;max-width:min(92vw,980px);text-align:center}
+.lbx-img{max-width:min(92vw,980px);max-height:74vh;width:auto;border-radius:20px;object-fit:contain;
+  border:1px solid var(--gb);background:var(--bg2);
+  box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,107,26,.06)}
+.lbx-cap{text-align:center;color:var(--tp);margin-top:16px;font-family:'Syne',sans-serif}
+.lbx-cap b{display:block;letter-spacing:.08em;text-transform:uppercase;font-size:15px}
+.lbx-cap span{color:var(--ts);font-size:13px}
+.lbx-x,.lbx-nav{position:absolute;z-index:1201;display:flex;align-items:center;justify-content:center;border-radius:50%;
+  background:var(--surface);backdrop-filter:blur(12px);border:1px solid var(--gb);color:var(--tp);cursor:pointer;
+  transition:color .25s,border-color .25s,transform .2s}
+.lbx-x:hover,.lbx-nav:hover{color:var(--or);border-color:rgba(255,107,26,.55)}
+.lbx-x{top:-54px;right:0;width:42px;height:42px}
+.lbx-x svg{width:20px;height:20px;stroke-width:2}
+.lbx-nav{top:calc(50% - 74vh/2);width:50px;height:50px;transform:translateY(-50%)}
+.lbx-nav:hover{transform:translateY(-50%) scale(1.06)}
+.lbx-nav svg{width:22px;height:22px;stroke-width:2}
+.lbx-prev{left:-64px}
+.lbx-next{right:-64px}
+@media (max-width:1100px){.lbx-nav{left:8px;right:auto}.lbx-next{right:8px;left:auto}.lbx-prev{left:8px}.lbx-x{top:10px;right:10px}}
 .flip-back{
   background:linear-gradient(145deg,rgba(255,107,26,.14),rgba(255,140,66,.07));
   backdrop-filter:blur(14px);
@@ -1465,7 +1496,17 @@ const GALLERY=[
   {grad:'ff-grad-0',img:'gal7.jpg',icon:'camera',title:'Tras Bambalinas',desc:'Instantes capturados por fans en el backstage. Cercanía y pura magia.',date:'JUL 1992'},
   {grad:'ff-grad-1',img:'gal8.jpg',icon:'mic-2',title:'Michael Jackson Live',desc:'Una noche inolvidable. Silueta y movimiento puro en el escenario.',date:'ENE 1993'},
   {grad:'ff-grad-2',img:'gal9.jpg',icon:'user-round',title:'Retrato de Leyenda',desc:'Cerca, íntimo. Un fotograma que los fans guardan como tesoro.',date:'ABR 2009'},
-  {grad:'ff-grad-3',img:'gal10.jpg',icon:'star',title:'El Icono',desc:'Una mirada que atraviesa el tiempo. Para siempre el Rey del Pop.',date:'JUN 1988'},
+    {grad:'ff-grad-3',img:'gal10.jpg',icon:'star',title:'El Icono',desc:'Una mirada que atraviesa el tiempo. Para siempre el Rey del Pop.',date:'JUN 1988'},
+  {grad:'ff-grad-4',img:'gal11.jpg',icon:'mic-2',title:'Live 1988',desc:'Actuación en vivo, 1988. El público en trance ante el Rey del Pop.',date:'MAR 1988'},
+  {grad:'ff-grad-5',img:'gal12.jpg',icon:'sparkles',title:'Dangerous Tour',desc:'Detalle en primer plano de la gira Dangerous. Postura icónica.',date:'JUL 1992'},
+  {grad:'ff-grad-0',img:'gal13.jpg',icon:'mic-2',title:'Noche de Arena',desc:'Concierto a cielo abierto. Miles de voces, un solo corazón.',date:'SEP 1988'},
+  {grad:'ff-grad-1',img:'gal14.jpg',icon:'heart-handshake',title:'Rodeado de Fans',desc:'Entre la gente que lo llevó todo. Conexión pura, sin filtros.',date:'AGO 1988'},
+  {grad:'ff-grad-2',img:'gal15.jpg',icon:'pen-line',title:'Firmando Recuerdos',desc:'Un autógrafo, un instante. Los fans guardan este momento para siempre.',date:'JUN 1988'},
+  {grad:'ff-grad-3',img:'gal16.jpg',icon:'award',title:'Retrato Monumental',desc:'Un fotograma en alta resolución que los fans veneran.',date:'ABR 1989'},
+  {grad:'ff-grad-4',img:'gal17.jpg',icon:'sparkles',title:'Escenario Abierto',desc:'La silueta que hizo historia. Movimiento, luz y leyenda.',date:'JUL 1992'},
+  {grad:'ff-grad-5',img:'gal18.jpg',icon:'mic-2',title:'Momento de Gloria',desc:'Un concierto más que un show: una celebración total.',date:'AGO 1992'},
+  {grad:'ff-grad-0',img:'gal19.jpg',icon:'flame',title:'Universo Electric',desc:'Pura energía en el escenario. El fondo y la emoción de una época.',date:'DIC 1983'},
+  {grad:'ff-grad-1',img:'gal20.jpg',icon:'user-round',title:'Retrato Eterno',desc:'Un encuadre cuidado, atemporal. La leyenda.',date:'1983'},
 ];
 const SHOWS=[
   {day:'14',mo:'FEB',name:'Festival Electrónico BCN',city:'Barcelona, España',st:'av'},
@@ -1513,6 +1554,7 @@ function renderGallery(){
       <div class="flip-inner">
         <div class="flip-front ${p.grad}" style="background-image:linear-gradient(0deg,rgba(0,0,0,.28),rgba(0,0,0,.04) 55%),url('assets/img/mj/${p.img}');background-size:cover;background-position:center">
           <div class="ff-icon"><i data-lucide="${p.icon}"></i></div>
+          <div class="ff-zoom" onclick="event.stopPropagation();openLbx(${i})"><i data-lucide="scan"></i></div>
         </div>
         <div class="flip-back">
           <div class="fb-title">${p.title}</div>
@@ -1525,6 +1567,30 @@ function renderGallery(){
   lucide.createIcons();
 }
 
+let lbxIdx=0;
+function openLbx(i){
+  lbxIdx=i;
+  const p=GALLERY[lbxIdx];
+  document.getElementById('lbx-img').src='assets/img/mj/'+p.img;
+  document.getElementById('lbx-img').alt=p.title;
+  document.getElementById('lbx-title').textContent=p.title;
+  document.getElementById('lbx-sub').textContent=p.date+' — '+p.desc;
+  document.getElementById('lbx').classList.add('open');
+}
+function closeLbx(){document.getElementById('lbx').classList.remove('open')}
+function lbxNav(dir){
+  lbxIdx=(lbxIdx+dir+GALLERY.length)%GALLERY.length;
+  openLbx(lbxIdx);
+}
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('lbx').classList.contains('open'))return;
+  if(e.key==='Escape')closeLbx();
+  if(e.key==='ArrowRight')lbxNav(1);
+  if(e.key==='ArrowLeft')lbxNav(-1);
+});
+document.getElementById('lbx').addEventListener('click',e=>{
+  if(e.target.id==='lbx')closeLbx();
+});
 function renderShows(){
   const lbl={av:'Disponible',fw:'Últimas',so:'Agotado'};
   document.getElementById('shows-list').innerHTML=SHOWS.map(s=>`
@@ -1842,5 +1908,14 @@ document.querySelectorAll('[data-lucide-icon]').forEach(el=>{
 });
 lucide.createIcons();
 </script>
+<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Galería de imágenes">
+  <button class="lbx-x" onclick="closeLbx()" aria-label="Cerrar galería"><i data-lucide="x"></i></button>
+  <button class="lbx-nav lbx-prev" onclick="lbxNav(-1)" aria-label="Foto anterior"><i data-lucide="chevron-left"></i></button>
+  <div class="lbx-inner">
+    <img class="lbx-img" id="lbx-img" src="" alt="Foto de la galería"/>
+    <div class="lbx-cap"><b id="lbx-title"></b><span id="lbx-sub"></span></div>
+  </div>
+  <button class="lbx-nav lbx-next" onclick="lbxNav(1)" aria-label="Foto siguiente"><i data-lucide="chevron-right"></i></button>
+</div>
 </body>
 </html>
