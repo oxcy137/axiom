@@ -1588,8 +1588,10 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight')lbxNav(1);
   if(e.key==='ArrowLeft')lbxNav(-1);
 });
-document.getElementById('lbx').addEventListener('click',e=>{
-  if(e.target.id==='lbx')closeLbx();
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('lbx').addEventListener('click',e=>{
+    if(e.target.id==='lbx')closeLbx();
+  });
 });
 function renderShows(){
   const lbl={av:'Disponible',fw:'Últimas',so:'Agotado'};
